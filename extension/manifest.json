@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Path Grouper",
+  "version": "2.2.0",
+  "description": "Trie et groupe vos onglets automatiquement par chemin URL",
+  "permissions": ["tabs", "tabGroups", "storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Tab Path Grouper"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "sort-tabs": {
+      "suggested_key": {
+        "default": "Alt+Shift+T",
+        "mac": "Alt+Shift+T"
+      },
+      "description": "Trier les onglets par chemin URL"
+    }
+  }
+}

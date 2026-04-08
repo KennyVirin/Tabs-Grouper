@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tab Path Grouper — Options</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+
+  <div class="page">
+
+    <header class="page-header">
+      <span class="page-icon">💡</span>
+      <div>
+        <h1>Tab Path Grouper</h1>
+        <p>Configuration de l'extension</p>
+      </div>
+    </header>
+
+    <!-- ── Profondeur de segment ── -->
+    <section class="section">
+      <h2 class="section-title">Profondeur de segment</h2>
+      <p class="section-desc">
+        Quel segment du chemin URL utiliser comme clé de regroupement ?<br>
+        Exemple pour <code>github.com/<b>user</b>/repo/issues</code> :
+      </p>
+
+      <div class="depth-example">
+        <div class="depth-url">
+          <span class="seg seg-host">github.com</span>/<span class="seg seg-1" id="ex1">user</span>/<span class="seg seg-2" id="ex2">repo</span>/<span class="seg seg-3" id="ex3">issues</span>
+        </div>
+      </div>
+
+      <div class="radio-group">
+        <label class="radio-item">
+          <input type="radio" name="depth" value="1" />
+          <span class="radio-label">
+            <strong>Segment 1</strong>
+            <span class="radio-hint">— regroupe par premier dossier (<code>user</code>)</span>
+          </span>
+        </label>
+        <label class="radio-item">
+          <input type="radio" name="depth" value="2" />
+          <span class="radio-label">
+            <strong>Segment 2</strong>
+            <span class="radio-hint">— regroupe par deuxième dossier (<code>repo</code>) <em>par défaut</em></span>
+          </span>
+        </label>
+        <label class="radio-item">
+          <input type="radio" name="depth" value="3" />
+          <span class="radio-label">
+            <strong>Segment 3</strong>
+            <span class="radio-hint">— regroupe par troisième dossier (<code>issues</code>)</span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <!-- ── Profondeur par site ── -->
+    <section class="section">
+      <h2 class="section-title">Profondeur par site</h2>
+      <p class="section-desc">
+        Définit un segment spécifique pour certains sites, prioritaire sur le réglage global.
+        Utile si certains domaines ont une structure d'URL différente des autres.
+      </p>
+
+      <div class="add-row">
+        <input
+          id="sitePatternInput"
+          type="text"
+          class="input"
+          placeholder="ex : github.com, youtube.com"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <select id="siteDepthSelect" class="select">
+          <option value="1">Seg. 1</option>
+          <option value="2" selected>Seg. 2</option>
+          <option value="3">Seg. 3</option>
+        </select>
+        <button id="addSiteRuleBtn" class="btn btn-primary">Ajouter</button>
+      </div>
+
+      <ul id="siteRuleList" class="pattern-list"></ul>
+      <p id="siteEmptyHint" class="empty-hint">Aucune règle par site configurée.</p>
+    </section>
+
+    <!-- ── URLs / domaines exclus ── -->
+    <section class="section">
+      <h2 class="section-title">URLs séparateurs</h2>
+      <p class="section-desc">
+        Les onglets dont l'URL contient l'un de ces textes ne seront <strong>jamais déplacés</strong>.
+        Ils servent de séparateurs visuels entre tes zones de travail.
+      </p>
+
+      <div class="add-row">
+        <input
+          id="patternInput"
+          type="text"
+          class="input"
+          placeholder="ex : notion.so, localhost, mail.google"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="addBtn" class="btn btn-primary">Ajouter</button>
+      </div>
+
+      <ul id="patternList" class="pattern-list"></ul>
+      <p id="emptyHint" class="empty-hint">Aucun séparateur configuré.</p>
+    </section>
+
+    <!-- ── Raccourci clavier ── -->
+    <section class="section">
+      <h2 class="section-title">Raccourci clavier</h2>
+      <p class="section-desc">
+        Le raccourci <kbd>Alt + Shift + T</kbd> déclenche le <strong>Tri</strong> directement,
+        sans ouvrir le popup. Tu peux le personnaliser dans le gestionnaire de raccourcis de Brave :
+      </p>
+      <button id="openShortcutsBtn" class="btn btn-secondary btn-full">
+        Ouvrir brave://extensions/shortcuts →
+      </button>
+    </section>
+
+    <!-- ── Pied de page ── -->
+    <footer class="page-footer">
+      <div id="saveStatus" class="save-status hidden">✓ Réglages sauvegardés</div>
+    </footer>
+
+  </div>
+
+  <script src="settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

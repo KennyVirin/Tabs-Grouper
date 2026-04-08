@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tab Path Grouper</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <span class="header-icon">💡</span>
+    <div class="header-text">
+      <h1>Tab Path Grouper</h1>
+      <p>Organise tes onglets par chemin URL</p>
+    </div>
+  </header>
+
+  <!-- Actions principales -->
+  <main class="main">
+
+    <div class="btn-row">
+      <button id="sortBtn" class="btn btn-primary">
+        <span class="btn-icon" id="sortIcon">↕</span>
+        <span id="sortLabel">Trier</span>
+      </button>
+      <button id="groupBtn" class="btn btn-secondary">
+        <span class="btn-icon" id="groupIcon">▣</span>
+        <span id="groupLabel">Grouper</span>
+      </button>
+    </div>
+
+    <div class="btn-row btn-row--aux">
+      <button id="undoBtn" class="btn btn-ghost hidden">
+        ↩ Annuler
+      </button>
+      <button id="configBtn" class="btn btn-ghost btn-config">
+        ⚙ Configurer
+      </button>
+    </div>
+
+    <!-- Status -->
+    <div id="status" class="status hidden" role="status" aria-live="polite"></div>
+
+    <!-- Preview groupes -->
+    <div id="preview" class="hidden">
+      <div class="preview-header">
+        <span>Résultat</span>
+        <span id="previewSummary"></span>
+      </div>
+      <div id="previewList" class="preview-list"></div>
+      <div id="skippedInfo" class="skipped-info hidden"></div>
+    </div>
+
+  </main>
+
+  <script src="settings.js"></script>
+  <script src="utils.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

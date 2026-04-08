@@ -1,0 +1,29 @@
+# OS — Windows
+Thumbs.db
+Thumbs.db:encryptable
+desktop.ini
+
+# IDE / Editors
+.vscode/
+.idea/
+
+# Extension — builds & packages
+*.crx
+*.zip
+
+# Claude Code
+memory/
+
+# Secrets (préventif)
+.env
+.env.*
+secrets.*
+
+# Logs & Cache
+*.log
+logs/
+.cache/
+*.tmp
+
+# Node (si npm ajouté plus tard)
+node_modules/
